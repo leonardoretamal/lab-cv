@@ -1,0 +1,20 @@
+# Dependencias y builds (se regeneran, no se versionan)
+node_modules/
+dist/
+.next/
+.nuxt/
+.output/
+.vercel/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secretos: NUNCA al repo
+.env
+.env.*
+!.env.example
+
+# Basura del sistema
+.DS_Store
+Thumbs.db
