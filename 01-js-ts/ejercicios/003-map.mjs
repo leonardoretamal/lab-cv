@@ -24,6 +24,7 @@ function check(nombre, actual, esperado) {
     console.log(`FALLA  ${nombre}\n       esperado:  ${e}\n       obtenido: ${a}`);
     fail++;
   }
+  console.log("");
 }
 
 // ===========================================================================
@@ -76,7 +77,7 @@ function nombres(personas) {
     console.log(`ejercicio 3 fila : ${i} -> ${result}`);
     return result;
   })
-  console.log("Resutado ejercicio 3: ",nombres);
+  console.log("Resutado ejercicio 3: ", nombres);
   return nombres;
 }
 
@@ -123,6 +124,54 @@ function resumen(productos) {
   return resumen;
 }
 
+// ===========================================================================
+// BONUS (opcional) — map difícil, SOLO con map.
+//
+// QUÉ HACER: numerar una lista. Devuelve cada nombre con su número adelante.
+//            Aquí sí necesitas el SEGUNDO parámetro del map: el índice.
+// EJEMPLO:   numerar([{ nombre: "pan" }, { nombre: "leche" }])
+//              ->  ["1. pan", "2. leche"]
+//
+// PISTA: map((p, i) => ...)  y dentro usa  i + 1
+//
+// VAS A VER:  OK     bonus (numerar)  ->  ["1. pan","2. leche"]
+// ===========================================================================
+function numerar(productos) {
+  const resultEnumerar = productos.map((val, i) => {
+    const value = `${i + 1}. ${val.nombre}`
+    console.log(`Ejercicio BONUS - fila ${i} : `, value);
+    return value;
+  });
+  console.log("Ejercicio BONUS resultado obtenido: ", resultEnumerar);
+  return resultEnumerar;
+}
+
+// ===========================================================================
+// PLUS (opcional) — map + reduce juntos.
+//
+// QUÉ HACER: recibes precios. A cada uno le aplicas 50 % de descuento con map,
+//            y después sumas todo con reduce.
+// EJEMPLO:   totalConDescuento([1000, 2000])  ->  1500
+//            (500 + 1000)
+//
+// PISTA: primero .map((p) => p * 0.5) y al resultado .reduce((a, p) => a + p, 0)
+//
+// VAS A VER:  OK     plus (map + reduce)  ->  1500
+// ===========================================================================
+function totalConDescuento(precios) {
+  const total = precios.map((val) => {
+    return val * 0.5;
+  });
+  console.log("ejercicio plus parte 1: ", total)
+  const totalDesc = total.reduce((ac, el, i) => {
+    const result = ac + el;
+    console.log("ejercicio plus parte 2 - fila", i, "- el resultado en esa fila es: ", result)
+    return result;
+  }, 0)
+  console.log("parte 3 ejercicio plus total: ", totalDesc);
+  return totalDesc;
+}
+
 check("paso 1 (duplicar)", duplicar([1, 2, 3]), [2, 4, 6]);
 check("paso 2 (sumar uno)", sumarUno([1, 2, 3]), [2, 3, 4]);
 check(
@@ -141,6 +190,12 @@ check(
   ]),
   [{ nombre: "pan", precio: 1000 }, { nombre: "leche", precio: 1200 }],
 );
+
+check("bonus (numerar)", numerar([{ nombre: "pan" }, { nombre: "leche" }]), [
+  "1. pan",
+  "2. leche",
+]);
+check("plus (map + reduce)", totalConDescuento([1000, 2000]), 1500);
 
 console.log(`\n${ok} OK, ${fail} FALLA`);
 if (fail === 0) console.log("Escalera completa.");
