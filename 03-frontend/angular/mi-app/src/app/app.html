@@ -1,0 +1,16 @@
+<h1>{{ title() }}</h1>
+<p>Contador: {{ contador() }} (doble: {{ doble() }})</p>
+<button (click)="sumar()">+1</button>
+<button (click)="volverACero()">volver a 0</button>
+
+@if (contador() === 0) {
+  <p>Todavía no has hecho clic.</p>
+} @else if (contador() === 1) {
+  <p>Llevas 1 clic.</p>
+} @else {
+  <p>Llevas {{ contador() }} clics.</p>
+}
+
+@for (n of list(); track n) {
+  <span class="numero">{{ n }}</span>
+}
