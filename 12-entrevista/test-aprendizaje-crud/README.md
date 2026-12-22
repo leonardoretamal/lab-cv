@@ -1,6 +1,8 @@
 # Test de aprendizaje — CRUD Full-Stack (Angular + Node.js + PostgreSQL)
 
-**NO cronometrado.** Este test es para aprender y lo hacemos **juntos**: leemos la fase, me explicas con tus palabras qué es cada cosa, la implementas, me pegas las salidas y yo te corrijo con pistas o explicaciones. Cuando este CRUD funcione y entiendas cada pieza, haremos **otro test cronometrado de 60 minutos** parecido al real, sin ayuda.
+**NO cronometrado.** Este es el test para **aprender**: lo hacemos juntos hasta que el CRUD full-stack funcione y entiendas cada pieza. Cuando terminemos y esté todo verificado, haremos **otro test cronometrado de 60 minutos**, sin guía y sin ayuda, parecido al real.
+
+Aquí está **todo en un solo archivo**: enunciado, criterios, pasos y el código exacto que debe quedar en cada archivo después de cada paso.
 
 ---
 
@@ -15,22 +17,22 @@ La oferta busca un desarrollador para:
 - Ejecutar **pruebas funcionales y técnicas**.
 - Desplegar, dar soporte, diagnosticar incidencias y documentar.
 - Proponer mejoras de rendimiento y **seguridad**.
-- Requisitos: **Node.js + Angular**, **Linux**, APIs REST; MySQL/PostgreSQL; Flutter deseable.
+- Requisitos: **Node.js + Angular**, **Linux**, APIs REST, **MySQL/PostgreSQL**; Flutter deseable.
 
-Este test cubre el núcleo que se evalúa en un **live coding de ~1 hora**: un CRUD full-stack pequeño, funcionando de punta a punta, con validaciones, errores, estados de UI y pruebas. Flutter queda fuera de este test porque es deseable, no requisito central.
+Este test cubre el núcleo de un **live coding de ~1 hora**: CRUD full-stack pequeño, funcionando de punta a punta, con validaciones, errores, estados de UI y pruebas. Flutter queda fuera porque es deseable y no es prioridad central.
 
 ### Tecnologías que vas a usar
 
 | Tecnología | Qué es | Qué hace | Para qué sirve aquí |
 |---|---|---|---|
-| Node.js | Runtime de JavaScript fuera del navegador | Ejecuta el backend y las herramientas | Correr Express y los tests |
+| Node.js | Runtime de JavaScript fuera del navegador | Ejecuta backend y herramientas | Correr Express y los tests |
 | Express 5 | Framework HTTP para Node | Define rutas, middlewares, request/response | Construir la API REST |
 | PostgreSQL 17 | Base de datos relacional | Guarda tablas y filas, ejecuta SQL | Persistir las tareas |
 | `pg` | Cliente de PostgreSQL para Node | Ejecuta consultas y administra un pool de conexiones | Conectar Express con PostgreSQL |
 | Angular 22 | Framework frontend | Componentes, plantillas, signals, HttpClient | Construir la interfaz CRUD |
-| TypeScript | JavaScript con tipos | Se compila a JS; detecta errores antes de ejecutar | Escribir Angular y (opcional) backend tipado |
-| `curl` | Cliente HTTP de línea de comandos | Hace peticiones a la API y muestra la respuesta | Probar los endpoints sin navegador |
-| `psql` | Cliente de línea de comandos de PostgreSQL | Ejecuta SQL dentro del contenedor | Verificar que los datos persisten |
+| TypeScript | JavaScript con tipos | Se compila a JS y detecta errores antes de ejecutar | Escribir Angular |
+| `curl` | Cliente HTTP de línea de comandos | Hace peticiones y muestra la respuesta | Probar endpoints sin navegador |
+| `psql` | Cliente CLI de PostgreSQL | Ejecuta SQL dentro del contenedor | Verificar persistencia |
 | Docker | Motor de contenedores | Corre PostgreSQL aislado en `pg-lab` | Base de datos del laboratorio |
 | Vitest + TestBed | Runner de tests y entorno de pruebas de Angular | Ejecuta tests unitarios del frontend | Verificar componentes y servicios |
 
@@ -38,7 +40,7 @@ Este test cubre el núcleo que se evalúa en un **live coding de ~1 hora**: un C
 
 ## 2. Qué vas a construir
 
-Una aplicación de **gestor de tareas** con dos proyectos separados que se comunican por HTTP:
+Aplicación **Gestor de Tareas** con dos proyectos separados que se comunican por HTTP:
 
 ```text
 Navegador (http://localhost:4200)
@@ -51,8 +53,6 @@ Angular 22  ──────────────►  API REST Express 5 (h
 ```
 
 ### Carpetas de trabajo
-
-Créalas tú con los comandos oficiales (no vienen creadas por el tutor):
 
 ```text
 ~/lab/04-backend/node/api-tareas/       ← backend Node.js + Express + PostgreSQL
@@ -79,58 +79,58 @@ Créalas tú con los comandos oficiales (no vienen creadas por el tutor):
 | PUT | `/api/tareas/:id` | `{ "titulo": "...", "completada": true }` | 200 tarea actualizada | 400 inválido, 404 no existe |
 | DELETE | `/api/tareas/:id` | — | 204 sin cuerpo | 400 id inválido, 404 no existe |
 
-### Criterios de aceptación (lo que debe quedar funcionando)
+### Criterios de aceptación
 
 **Backend**
-- [ ] La API arranca con `npm start` en `http://localhost:3000` y conecta con PostgreSQL.
+- [ ] API arranca con `npm start` en `http://localhost:3000` y conecta con PostgreSQL.
 - [ ] Crea la tabla `tareas` si no existe.
 - [ ] Implementa los 6 endpoints con los códigos HTTP del contrato.
 - [ ] Usa consultas SQL parametrizadas (`$1`, `$2`), nunca concatenación de strings.
 - [ ] Valida que `titulo` sea texto no vacío y que `id` sea entero positivo.
 - [ ] Tiene middleware de CORS, de 404 y de errores (4 parámetros).
-- [ ] Tiene al menos un test automático del backend (crear/listar/validar) o, si el tiempo aprieta, pruebas documentadas con `curl` y `psql`.
+- [ ] Tiene 4 tests automáticos del backend pasando (`npm test`).
 
 **Frontend Angular**
 - [ ] Corre en `http://localhost:4200` y consume `http://localhost:3000/api/tareas`.
-- [ ] Tiene un servicio con `inject(HttpClient)` y métodos para listar, crear, actualizar y eliminar.
+- [ ] Tiene servicio con `inject(HttpClient)` y métodos para listar, crear, actualizar y eliminar.
 - [ ] Usa signals para `tareas`, `cargando`, `error` y muestra los estados en orden: **cargando → error → vacío → lista**.
-- [ ] Lista las tareas con `@for (...; track tarea.id)` y permite marcarlas como completadas.
-- [ ] Tiene un formulario reactivo con validación (`titulo` obligatorio, mínimo 3 caracteres) para crear/editar, con mensajes de error visibles.
-- [ ] Permite eliminar una tarea con confirmación o botón claro.
-- [ ] Tiene tests de Angular pasando con `npx ng test --watch=false` (al menos: se crea el componente/servicio y un caso de lógica).
-- [ ] Tiene estilos mínimos legibles (CSS del componente o global).
+- [ ] Lista tareas con `@for (...; track tarea.id)` y permite completarlas.
+- [ ] Formulario reactivo con validación (`titulo` obligatorio, mínimo 3 caracteres), con mensaje de error visible.
+- [ ] Permite editar y eliminar tareas.
+- [ ] Tests de Angular pasando con `npx ng test --watch=false`.
+- [ ] Estilos mínimos legibles.
 
 **Integración y documentación**
-- [ ] El flujo completo funciona en el navegador: crear → listar → editar/completar → eliminar.
-- [ ] `curl` demuestra los códigos 200, 201, 204, 400 y 404.
-- [ ] Existe un `README.md` del proyecto que explica cómo levantar base, backend y frontend, los endpoints y cómo correr los tests.
-- [ ] Puedes explicar con tus palabras cada archivo y cada pieza (se evalúa oralmente en los checkpoints).
+- [ ] Flujo completo funciona en el navegador: crear → listar → editar/completar → eliminar.
+- [ ] `curl` demuestra 200, 201, 204, 400 y 404.
+- [ ] README del proyecto explica cómo levantar base, backend, frontend, endpoints y tests.
+- [ ] Puedes explicar con tus palabras cada pieza (se evalúa oralmente en los checkpoints).
 
 ---
 
 ## 3. Reglas del test de aprendizaje
 
-1. **Lo hacemos juntos y sin reloj.** Si algo no funciona, pegas el error completo en el chat y lo diagnosticamos.
-2. **Primero entiende, después copia.** Antes de cerrar cada fase, responde en el chat, con tus palabras: **qué es, qué hace y para qué sirve** cada pieza nueva de esa fase.
-3. **Checkpoint obligatorio:** al final de cada fase pegas las salidas que pide la sección `VAS A VER` y esperas mi revisión antes de avanzar.
-4. **Pistas primero, solución después.** Si te trabas, pide `PISTA`. La solución completa solo si después de la pista sigues bloqueado.
-5. **Sin IA para escribir el código de las fases.** Puedes consultar documentación oficial (Angular, Express, Node, PostgreSQL) y este README. En el test cronometrado de mañana tampoco asumas que puedes usar IA si no te lo dicen.
-6. **Errores bien pegados:** comando completo + salida completa (no solo “no funciona”).
-7. **No avances con algo roto:** si un endpoint falla o un test está rojo, se arregla antes de seguir.
+1. **Sin reloj.** Si algo falla, pegas el error completo y lo diagnosticamos juntos.
+2. **Entiende antes de copiar:** después de cada paso, lee la explicación y, si algo no te cuadra, pregunta antes de seguir.
+3. **Checkpoint obligatorio:** al final de cada fase pegas las salidas que pide `VAS A VER` y esperas mi revisión.
+4. **Pistas primero, solución después.** Si te trabas, pide `PISTA`.
+5. **Sin IA para escribir el código.** Puedes consultar documentación oficial y este README.
+6. **Errores completos:** comando + salida completa.
+7. **No avances con algo roto:** si un test o endpoint falla, se arregla antes de seguir.
 
 ---
 
 ## 4. Mapa de fases
 
-| Fase | Tema | Qué queda funcionando | Checkpoint |
-|---|---|---|---|
-| 0 | Entorno y proyectos | PostgreSQL arriba, `api-tareas` creado, `web-tareas` creado | Versiones + `pg_isready` + `ng new` OK |
-| 1 | API REST + PostgreSQL | CRUD de tareas en Express con validación y errores | `curl` de todos los endpoints + `SELECT` en `psql` |
-| 2 | Pruebas y documentación backend | Evidencia de status codes, README de API y test backend | Salidas de `curl`, test y README |
-| 3 | Angular: servicio y estados | `Tareas` service + `HttpClient` + signals; lista con loading/error/empty | Pantalla con tareas reales desde la API |
-| 4 | Angular: formulario y acciones | Crear/editar con formulario reactivo validado, completar y eliminar | Flujo completo en navegador |
-| 5 | Pruebas e integración | Tests de Angular verdes, backend test verde, CORS funcionando | Salida de `ng test`, test backend, flujo E2E manual |
-| 6 | Cierre y entrevista | README general, checklist y respuestas orales | Explicación de cada pieza + preguntas |
+| Fase | Tema | Qué queda funcionando |
+|---|---|---|
+| 0 | Entorno y creación de proyectos | PostgreSQL arriba, `api-tareas` y `web-tareas` creados |
+| 1 | API REST Express 5 + PostgreSQL | CRUD completo probado con `curl` y `psql` |
+| 2 | Tests y documentación backend | `npm test` verde + README de API + notas MySQL |
+| 3 | Angular: servicio y estados | Service + `HttpClient` + signals; lista con loading/error/empty |
+| 4 | Angular: formulario y acciones | Crear/editar/completar/eliminar con formulario reactivo validado |
+| 5 | Pruebas e integración | Tests Angular verdes, prueba de estados y flujo completo |
+| 6 | Cierre y entrevista | README final, checklist y preguntas orales |
 
 ---
 
@@ -138,43 +138,38 @@ Créalas tú con los comandos oficiales (no vienen creadas por el tutor):
 
 ## Conceptos: qué es, qué hace y para qué sirve
 
-- **PostgreSQL en Docker (`pg-lab`):** contenedor que corre la base de datos. Existe para tener una base real sin instalarla en Windows; los datos viven en el volumen `pg-lab-data`, así que sobreviven a reiniciar el contenedor.
+- **PostgreSQL en Docker (`pg-lab`):** contenedor que corre la base de datos. Existe para tener una base real sin instalarla en Windows; los datos viven en el volumen `pg-lab-data` y sobreviven a reiniciar el contenedor.
 - **`pg_isready`:** comando que pregunta si PostgreSQL acepta conexiones. Sirve para no debuggear la API cuando en realidad la base está apagada.
 - **`package.json`:** archivo de configuración del proyecto Node. Declara dependencias y scripts (`npm start`, `npm test`).
 - **`node_modules/`:** carpeta donde npm instala las dependencias. No se edita ni se sube a Git.
-- **ESM (`"type": "module"`):** permite usar `import`/`export` en Node, igual que en Angular. Existe para compartir sintaxis moderna entre frontend y backend.
+- **ESM (`"type": "module"`):** permite usar `import`/`export` en Node, igual que en Angular.
 - **Angular CLI (`ng`):** comando oficial que crea el proyecto Angular con su configuración de TypeScript, build y tests.
-- **Servidor de desarrollo Angular (`ng serve` / `npm start`):** compila la app y la sirve en `http://localhost:4200` recargando al guardar.
+- **Servidor de desarrollo (`ng serve` / `npm start`):** compila y sirve la app en `http://localhost:4200` recargando al guardar.
 
-## Qué hacer
-
-### 0.1 Verificar herramientas
+## Paso 0.1 — Verificar herramientas
 
 ```bash
 node -v
 npm -v
 ng version
 docker ps -a --filter name=pg-lab
-```
-
-Debes ver Node ≥ 22.22.3, npm 10.x, Angular CLI 22.3.x y el contenedor `pg-lab`. Si `pg-lab` está detenido:
-
-```bash
 docker start pg-lab
 docker exec pg-lab pg_isready -U lab -d labdb
 ```
 
-**VAS A VER:** `accepting connections`. Si el contenedor no existe:
+**Qué hace cada comando:**
 
-```bash
-cd ~/lab/00-laboratorio
-docker compose up -d
-docker exec pg-lab pg_isready -U lab -d labdb
-```
+- `node -v` y `npm -v`: muestran versiones de Node y npm.
+- `ng version`: muestra Angular CLI, Node, npm y sistema operativo.
+- `docker ps -a --filter name=pg-lab`: busca el contenedor `pg-lab` aunque esté detenido.
+- `docker start pg-lab`: inicia el contenedor existente (si no existe: `cd ~/lab/00-laboratorio && docker compose up -d`).
+- `pg_isready`: comprueba que PostgreSQL acepta conexiones.
+
+**VAS A VER:** Node ≥ `v22.22.3`, npm 10.x, Angular CLI 22.3.x y `accepting connections`.
 
 Datos de conexión: `postgres://lab:labpass@localhost:5432/labdb`.
 
-### 0.2 Crear el backend vacío
+## Paso 0.2 — Crear el backend
 
 ```bash
 mkdir -p ~/lab/04-backend/node/api-tareas
@@ -188,34 +183,58 @@ mkdir src
 ```
 
 **Qué hace cada comando:**
-- `npm init -y` crea `package.json` con valores por defecto.
-- `npm install express@5 cors pg` instala Express 5 (servidor HTTP), `cors` (permite llamadas desde Angular) y `pg` (cliente de PostgreSQL).
-- `npm pkg set type=module` activa ESM.
-- `npm pkg set scripts.*` define `npm start` y `npm run dev` (`node --watch` reinicia al guardar).
-- `mkdir src` crea la carpeta del código.
 
-### 0.3 Crear el frontend Angular vacío
+- `npm init -y`: crea `package.json` con valores por defecto.
+- `npm install express@5 cors pg`: instala Express 5 (servidor HTTP), `cors` (permite llamadas desde Angular) y `pg` (cliente de PostgreSQL).
+- `npm pkg set type=module`: activa ESM (`import`/`export`).
+- `npm pkg set scripts.*`: define `npm start` y `npm run dev` (`node --watch` reinicia al guardar).
+- `mkdir src`: crea la carpeta del código.
+
+**VAS A VER:** `package.json` debe verse así (las versiones pueden variar):
+
+```json
+{
+  "name": "api-tareas",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.x.x",
+    "express": "^5.x.x",
+    "pg": "^8.x.x"
+  }
+}
+```
+
+## Paso 0.3 — Crear el frontend Angular
 
 ```bash
 cd ~/lab/03-frontend/angular
 ng new web-tareas
 ```
 
-Responde: sistema de estilos **CSS** (si aparece la opción), SSR/SSG **No**, herramientas de IA **None**.
+Responde: sistema de estilos **CSS** (si aparece), SSR/SSG **No**, herramientas de IA **None**.
 
 ```bash
 cd web-tareas
 npm start
 ```
 
-**VAS A VER:** `Watch mode enabled` y `Local: http://localhost:4200/`, y en el navegador la página de bienvenida `Hello, web-tareas`. Luego detén el servidor con `Ctrl + C` (lo volveremos a levantar en la Fase 3).
+**VAS A VER:** `Watch mode enabled`, `Local: http://localhost:4200/` y en el navegador `Hello, web-tareas`. Detén el servidor con `Ctrl + C`.
 
-## Checkpoint Fase 0 — pega en el chat
+## Checkpoint Fase 0
+
+Pega en el chat:
 
 1. Salida de `node -v`, `npm -v`, `ng version`.
-2. Salida de `docker exec pg-lab pg_isready -U lab -d labdb`.
-3. Últimas líneas de `ng new web-tareas` y de `npm start` en `web-tareas`.
-4. Lista de archivos de `api-tareas` (`ls -la`).
+2. Salida de `pg_isready`.
+3. `package.json` de `api-tareas`.
+4. Últimas líneas de `ng new web-tareas` y `npm start` de `web-tareas`.
+5. Explica con tus palabras: ¿qué es backend, qué es una API REST y para qué sirve CORS?
 
 ---
 
@@ -223,91 +242,213 @@ npm start
 
 ## Conceptos: qué es, qué hace y para qué sirve
 
-- **API REST:** interfaz que expone recursos por HTTP. Un recurso es `tareas`; los verbos HTTP indican la acción: `GET` lee, `POST` crea, `PUT` actualiza, `DELETE` elimina. Existe para que cualquier cliente (Angular, otro sistema) use los datos sin saber cómo están guardados.
+- **API REST:** interfaz que expone recursos por HTTP. El recurso es `tareas`; los verbos indican la acción: `GET` lee, `POST` crea, `PUT` actualiza, `DELETE` elimina. Existe para que cualquier cliente (Angular, otro sistema) use los datos sin saber cómo están guardados.
 - **Endpoint:** cada combinación método + ruta, por ejemplo `GET /api/tareas/:id`.
 - **JSON:** formato de texto para datos; es el idioma común entre Angular y Express.
 - **Middleware:** función `(req, res, next)` que corre en una petición. Sirve para procesar JSON (`express.json()`), habilitar CORS (`cors()`), capturar errores o responder 404.
 - **Códigos de estado HTTP:** 200 OK, 201 Created, 204 No Content, 400 Bad Request, 404 Not Found, 500 Internal Server Error. Son el contrato de la API.
 - **Pool de conexiones (`pg.Pool`):** grupo de conexiones reutilizables a PostgreSQL. Existe porque abrir una conexión nueva por cada petición es lento y agota recursos.
-- **Consulta parametrizada:** usar `$1`, `$2` y un arreglo de valores en vez de pegar strings. Existe para evitar **SQL injection**: si un usuario manda `'; DROP TABLE tareas; --` como título, se trata como texto, no como SQL.
-- **CORS:** mecanismo del navegador que permite o bloquea peticiones entre orígenes distintos. Angular está en `localhost:4200` y la API en `localhost:3000`: sin CORS el navegador bloquea la respuesta. `curl` no aplica CORS.
-- **Variable de entorno:** configuración externa al código (`PORT`, `DATABASE_URL`). Existe para no hardcodear credenciales y poder cambiar de entorno sin tocar el código.
+- **Consulta parametrizada:** usar `$1`, `$2` y un arreglo de valores en vez de pegar strings. Existe para evitar **SQL injection**.
+- **CORS:** mecanismo del navegador que permite o bloquea peticiones entre orígenes distintos. Angular está en `localhost:4200` y la API en `localhost:3000`: sin CORS el navegador bloquea la respuesta. `curl` no aplica CORS y CORS no protege al backend de ataques.
+- **Variable de entorno:** configuración externa al código (`PORT`, `DATABASE_URL`). Existe para no hardcodear credenciales.
 
-## Ejemplo mínimo explicado (no es la solución de tareas, es para entender la sintaxis)
+## Paso 1.1 — Crear `src/db.js`
 
-Así se ve una ruta Express con JSON y una respuesta:
+Crea `~/lab/04-backend/node/api-tareas/src/db.js` con exactamente este contenido:
 
 ```js
-// app.js (ejemplo mínimo)
+import pg from 'pg';
+
+const { Pool } = pg;
+
+const connectionString =
+  process.env.DATABASE_URL ??
+  'postgres://lab:labpass@localhost:5432/labdb';
+
+export const pool = new Pool({ connectionString });
+
+export async function initDb() {
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS tareas (
+      id SERIAL PRIMARY KEY,
+      titulo TEXT NOT NULL,
+      completada BOOLEAN NOT NULL DEFAULT FALSE,
+      creada_en TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `);
+}
+```
+
+**Qué es y qué hace cada pieza:**
+
+- `import pg from 'pg'`: importa el paquete `pg`. Como `pg` es CommonJS, en ESM se importa por defecto y luego se desestructura.
+- `const { Pool } = pg`: obtiene la clase `Pool`. Un **pool** es un grupo de conexiones abiertas que se reutilizan; evita abrir una conexión nueva en cada petición.
+- `connectionString`: dirección de la base. `process.env.DATABASE_URL` permite configurarla con variable de entorno; `??` significa "si no existe, usa lo de la derecha".
+- `export const pool = new Pool(...)`: crea el pool una sola vez y lo exporta para que `app.js` lo use.
+- `CREATE TABLE IF NOT EXISTS tareas`: crea la tabla si no existe (idempotente). `SERIAL PRIMARY KEY` es id autoincremental; `TEXT NOT NULL` texto obligatorio; `BOOLEAN DEFAULT FALSE` booleano por defecto falso; `TIMESTAMPTZ DEFAULT NOW()` fecha/hora con zona horaria.
+
+## Paso 1.2 — Crear `src/app.js`
+
+Crea `~/lab/04-backend/node/api-tareas/src/app.js` con exactamente este contenido:
+
+```js
 import express from 'express';
-const app = express();
-app.use(express.json()); // lee cuerpos JSON y los deja en req.body
+import cors from 'cors';
+import { pool } from './db.js';
+
+export const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+function parseId(valor) {
+  const id = Number(valor);
+  return Number.isInteger(id) && id > 0 ? id : null;
+}
+
+function leerTitulo(body) {
+  if (typeof body?.titulo !== 'string') return null;
+  const titulo = body.titulo.trim();
+  return titulo.length > 0 ? titulo : null;
+}
 
 app.get('/api/salud', (req, res) => {
-  // req = lo que llega del cliente; res = lo que devolvemos
-  res.json({ ok: true }); // responde 200 con JSON
+  res.json({ ok: true });
+});
+
+app.get('/api/tareas', async (req, res) => {
+  const { rows } = await pool.query('SELECT * FROM tareas ORDER BY id');
+  res.json(rows);
+});
+
+app.get('/api/tareas/:id', async (req, res) => {
+  const id = parseId(req.params.id);
+  if (id === null) {
+    return res.status(400).json({ error: 'id inválido' });
+  }
+
+  const { rows } = await pool.query('SELECT * FROM tareas WHERE id = $1', [id]);
+  if (rows.length === 0) {
+    return res.status(404).json({ error: 'Tarea no encontrada' });
+  }
+  res.json(rows[0]);
+});
+
+app.post('/api/tareas', async (req, res) => {
+  const titulo = leerTitulo(req.body);
+  if (titulo === null) {
+    return res.status(400).json({ error: 'El título es obligatorio' });
+  }
+
+  const { rows } = await pool.query(
+    'INSERT INTO tareas (titulo) VALUES ($1) RETURNING *',
+    [titulo],
+  );
+  res.status(201).json(rows[0]);
+});
+
+app.put('/api/tareas/:id', async (req, res) => {
+  const id = parseId(req.params.id);
+  if (id === null) {
+    return res.status(400).json({ error: 'id inválido' });
+  }
+
+  const titulo = leerTitulo(req.body);
+  if (titulo === null) {
+    return res.status(400).json({ error: 'El título es obligatorio' });
+  }
+
+  if (req.body?.completada !== undefined && typeof req.body.completada !== 'boolean') {
+    return res.status(400).json({ error: 'completada debe ser booleano' });
+  }
+
+  const completada = req.body?.completada === true;
+
+  const { rows } = await pool.query(
+    'UPDATE tareas SET titulo = $1, completada = $2 WHERE id = $3 RETURNING *',
+    [titulo, completada, id],
+  );
+
+  if (rows.length === 0) {
+    return res.status(404).json({ error: 'Tarea no encontrada' });
+  }
+  res.json(rows[0]);
+});
+
+app.delete('/api/tareas/:id', async (req, res) => {
+  const id = parseId(req.params.id);
+  if (id === null) {
+    return res.status(400).json({ error: 'id inválido' });
+  }
+
+  const { rowCount } = await pool.query('DELETE FROM tareas WHERE id = $1', [id]);
+  if (rowCount === 0) {
+    return res.status(404).json({ error: 'Tarea no encontrada' });
+  }
+  res.status(204).end();
+});
+
+app.use((req, res) => {
+  res.status(404).json({ error: 'Ruta no encontrada' });
+});
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ error: 'Error interno del servidor' });
 });
 ```
 
-- `app.get(ruta, handler)`: registra un endpoint para método GET.
-- `req.body`: viene del middleware `express.json()`.
-- `res.status(201).json(objeto)`: responde código 201 y JSON.
-- `res.status(204).end()`: responde sin cuerpo.
+**Explicación de cada bloque:**
 
-Así se ejecuta una consulta parametrizada en `pg` (ejemplo genérico):
+- `app.use(cors())`: agrega cabeceras CORS para que el navegador de Angular (`http://localhost:4200`) pueda llamar a la API (`http://localhost:3000`). CORS es una regla del **navegador**; `curl` no la aplica y no protege al backend de ataques.
+- `app.use(express.json())`: lee el cuerpo JSON de las peticiones y lo deja en `req.body`.
+- `parseId(valor)`: convierte el parámetro de la URL (texto) a número y valida que sea entero positivo; si no, devuelve `null` y la ruta responde 400.
+- `leerTitulo(body)`: revisa que `body.titulo` sea string, le quita espacios con `.trim()` y rechaza vacío. `body?.titulo` evita error si no viene body.
+- `GET /api/salud`: endpoint de salud; responde `{ "ok": true }` con 200.
+- `GET /api/tareas`: `pool.query` devuelve `{ rows }`; `res.json(rows)` responde 200 con el arreglo.
+- `GET /api/tareas/:id`: `:id` es parámetro de ruta; usa `$1` y `[id]` (consulta parametrizada). Si no hay filas, 404; si hay, 200 con la fila.
+- `POST /api/tareas`: valida; `INSERT ... RETURNING *` devuelve la fila creada con su id; responde **201 Created**.
+- `PUT /api/tareas/:id`: valida id, título y que `completada` sea booleano si viene; actualiza y devuelve la fila con `RETURNING *`; si no existe, 404.
+- `DELETE /api/tareas/:id`: `rowCount` dice cuántas filas borró; si 0, 404; si borró, **204 No Content** sin cuerpo.
+- `app.use((req, res) => ...)`: middleware 404 para rutas que no existen; debe ir después de todas las rutas.
+- `app.use((err, req, res, next) => ...)`: middleware de errores; **tiene 4 parámetros** y Express lo reconoce por eso. En Express 5, si un handler `async` falla, el error llega aquí automáticamente; se loguea y se responde 500 sin exponer detalles internos.
+- **Seguridad:** todas las consultas usan `$1`, `$2`, `$3` y un arreglo de valores; nunca concatenes strings con datos del usuario. Eso evita **SQL injection**.
+
+## Paso 1.3 — Crear `src/server.js`
+
+Crea `~/lab/04-backend/node/api-tareas/src/server.js` con exactamente este contenido:
 
 ```js
-// Ejemplo de uso del pool, NO la consulta real de tareas
-const { rows } = await pool.query('SELECT * FROM algo WHERE id = $1', [id]);
+import { app } from './app.js';
+import { initDb } from './db.js';
+
+const PORT = Number(process.env.PORT ?? 3000);
+
+await initDb();
+
+app.listen(PORT, () => {
+  console.log(`API escuchando en http://localhost:${PORT}`);
+});
 ```
 
-- `$1` es el placeholder que PostgreSQL reemplaza de forma segura por el valor en la posición 0 del arreglo.
-- `rows` es un arreglo con las filas devueltas.
+**Qué hace cada línea:**
 
-## Qué hacer
+- `import { app } from './app.js'`: trae la aplicación Express con rutas y middlewares. En ESM local los imports llevan `.js`.
+- `import { initDb } from './db.js'`: trae la función que crea la tabla.
+- `PORT`: toma la variable de entorno `PORT` o usa 3000 por defecto.
+- `await initDb()`: espera a que la tabla exista antes de aceptar peticiones; en ESM se puede usar `await` arriba del todo.
+- `app.listen(PORT, ...)`: abre el puerto 3000 y ejecuta el callback cuando está listo.
 
-Crea estos 3 archivos con lo que pide cada uno. No copies una solución de internet; escríbelos y consulta este README.
-
-### `src/db.js`
-Debe:
-- Importar `pg` y obtener `Pool`.
-- Crear `const connectionString = process.env.DATABASE_URL ?? 'postgres://lab:labpass@localhost:5432/labdb'`.
-- Exportar `pool = new Pool({ connectionString })`.
-- Exportar `async function initDb()` que ejecute `CREATE TABLE IF NOT EXISTS tareas (...)` con las columnas del modelo de datos.
-
-### `src/app.js`
-Debe:
-- Exportar `app` de Express.
-- Usar middlewares `cors()` y `express.json()`.
-- Implementar los 6 endpoints del contrato (sección 2) con sus códigos de estado.
-- Validar:
-  - `id`: entero positivo; si no → 400 `{ error: 'id inválido' }`.
-  - `titulo`: string no vacío después de `.trim()`; si no → 400 `{ error: 'El título es obligatorio' }`.
-  - en PUT, `completada` debe ser booleano (puedes asumir `false` si no viene, pero si viene con otro tipo → 400).
-- Usar consultas parametrizadas en todas las consultas.
-- Devolver 404 `{ error: 'Tarea no encontrada' }` cuando el id no existe en GET/PUT/DELETE.
-- `DELETE` exitoso responde `204` sin cuerpo.
-- `POST` exitoso responde `201` con la fila creada (`INSERT ... RETURNING *`).
-- Agregar al final un middleware 404 para rutas desconocidas y un middleware de errores con **4 parámetros** `(err, req, res, next)` que loguee el error y responda 500 `{ error: 'Error interno del servidor' }`.
-- Pista: en Express 5 un handler `async` que lanza error o promesa rechazada pasa automáticamente al middleware de errores.
-
-### `src/server.js`
-Debe:
-- Importar `app` y `initDb`.
-- Leer `PORT = Number(process.env.PORT ?? 3000)`.
-- `await initDb()` antes de escuchar.
-- `app.listen(PORT, ...)` mostrando `API escuchando en http://localhost:3000`.
-
-## Cómo verificar (VAS A VER)
-
-Levanta la API:
+## Paso 1.4 — Levantar y probar el backend
 
 ```bash
 cd ~/lab/04-backend/node/api-tareas
 npm start
 ```
 
-Debes ver `API escuchando en http://localhost:3000`. En otra terminal prueba (con `-i` para ver status):
+**VAS A VER:** `API escuchando en http://localhost:3000`. Deja esta terminal corriendo.
+
+En otra terminal:
 
 ```bash
 curl -s -i http://localhost:3000/api/salud
@@ -318,54 +459,161 @@ curl -s -i -X PUT http://localhost:3000/api/tareas/1 -H "Content-Type: applicati
 curl -s -i -X POST http://localhost:3000/api/tareas -H "Content-Type: application/json" -d '{"titulo":""}'
 curl -s -i http://localhost:3000/api/tareas/99999
 curl -s -i -X DELETE http://localhost:3000/api/tareas/1
-```
-
-Y verifica en la base:
-
-```bash
 docker exec pg-lab psql -U lab -d labdb -c "SELECT id, titulo, completada FROM tareas ORDER BY id;"
 ```
 
-## Checkpoint Fase 1 — pega en el chat
+**VAS A VER:** 200 con `{"ok":true}`; 201 con la tarea creada; lista JSON; 200 por id; 200 actualizada; 400 con `{"error":"El título es obligatorio"}`; 404 con `{"error":"Tarea no encontrada"}`; 204 al borrar; y en `psql` las filas que quedaron.
 
-1. `src/db.js`, `src/app.js`, `src/server.js` (o dime si quieres que revise errores concretos).
+## Checkpoint Fase 1
+
+Pega en el chat:
+
+1. `src/db.js`, `src/app.js` y `src/server.js`.
 2. Salida de `npm start`.
-3. Las respuestas de los `curl`: deben verse 200, 201, 204, 400 y 404.
+3. Salida de los `curl` (200, 201, 204, 400 y 404).
 4. Salida del `SELECT` en `psql`.
-5. Explica con tus palabras: **qué es un middleware, qué hace `$1`, para qué sirve CORS y qué diferencia hay entre 200, 201 y 204.**
+5. Explica con tus palabras: **¿qué es un middleware, qué hace `$1` y para qué sirve CORS?**
 
 ---
 
-# FASE 2 — Pruebas, documentación y MySQL
+# FASE 2 — Tests y documentación del backend
 
 ## Conceptos: qué es, qué hace y para qué sirve
 
-- **Prueba funcional:** verificas desde fuera que el endpoint responde lo esperado (con `curl` o navegador). Sirve para validar el contrato HTTP.
-- **Prueba técnica/automatizada:** código que ejecuta la prueba por ti y falla si algo se rompe. Node 22 trae `node --test` y `fetch`; sirve para que el CI o tú detecten regresiones.
-- **README técnico:** documentación de cómo levantar el proyecto, endpoints, variables y pruebas. Sirve para que otro desarrollador (o el evaluador) use la API sin leer todo el código.
+- **Prueba funcional:** verificas desde fuera que el endpoint responde lo esperado (con `curl`). Sirve para validar el contrato HTTP.
+- **Prueba automatizada/técnica:** código que ejecuta la prueba por ti y falla si algo se rompe. Node 22 trae `node --test` y `fetch`; sirve para detectar regresiones.
+- **README técnico:** documentación de cómo levantar el proyecto, endpoints y pruebas. Sirve para que otro desarrollador use la API sin leer todo el código.
 - **MySQL vs PostgreSQL:** misma idea relacional; cambian driver (`mysql2/promise`), placeholders (`?`), auto-incremento (`AUTO_INCREMENT`), booleanos (`TINYINT(1)`) y `insertId` en vez de `RETURNING`.
 
-## Qué hacer
+## Paso 2.1 — Crear `api-tareas/README.md`
 
-1. **Documentación de la API:** crea `api-tareas/README.md` con:
-   - Requisitos y cómo levantar PostgreSQL (`pg-lab`).
-   - Cómo instalar y levantar la API (`npm install`, `npm start`).
-   - Variables de entorno (`PORT`, `DATABASE_URL`).
-   - Tabla de endpoints: método, ruta, body, status y ejemplo de respuesta.
-   - Ejemplos `curl` de cada operación.
-2. **Test automático del backend (mínimo):** crea `api-tareas/test/tareas.test.js` usando `node:test` y `node:assert/strict` (puedes usar `fetch` contra la API levantada en puerto 3000, o probar una función de validación si separaste la lógica). El test debe cubrir al menos:
-   - `GET /api/salud` devuelve `{ ok: true }`.
-   - `POST /api/tareas` con `{ titulo: 'Prueba' }` devuelve 201 y un id.
-   - `POST /api/tareas` con título vacío devuelve 400.
-   - `GET /api/tareas/:id` inexistente devuelve 404.
-   Agrega el script `"test": "node --test"` en `package.json` con `npm pkg set scripts.test="node --test"` y corre `npm test`.
-3. **Nota MySQL:** agrega en el README una sección corta “Si la base fuera MySQL” con las diferencias de la tabla anterior.
+Crea `~/lab/04-backend/node/api-tareas/README.md` con este contenido:
 
-## Checkpoint Fase 2 — pega en el chat
+````md
+# API de tareas
 
-1. Salida de `npm test` (backend).
-2. Contenido del `README.md` de `api-tareas` o confirma que lo terminaste.
-3. Responde: **¿qué es una prueba funcional vs una prueba automatizada? ¿Qué cambiarías en el código para usar MySQL?**
+## Requisitos
+- Node.js 22+
+- PostgreSQL 17 en Docker (`pg-lab`, base `labdb`, usuario `lab`, contraseña `labpass`)
+
+## Levantar PostgreSQL
+```bash
+docker start pg-lab
+docker exec pg-lab pg_isready -U lab -d labdb
+```
+
+## Levantar la API
+```bash
+npm install
+npm start
+```
+
+Variables: `PORT` (por defecto 3000), `DATABASE_URL` (por defecto `postgres://lab:labpass@localhost:5432/labdb`).
+
+## Endpoints
+| Método | Ruta | Body | Éxito | Errores |
+|---|---|---|---|---|
+| GET | /api/salud | — | 200 `{ ok: true }` | — |
+| GET | /api/tareas | — | 200 lista | 500 |
+| GET | /api/tareas/:id | — | 200 tarea | 400, 404 |
+| POST | /api/tareas | `{ "titulo": "texto" }` | 201 tarea | 400 |
+| PUT | /api/tareas/:id | `{ "titulo": "texto", "completada": true }` | 200 tarea | 400, 404 |
+| DELETE | /api/tareas/:id | — | 204 | 400, 404 |
+
+## Probar con curl
+```bash
+curl -s -i -X POST http://localhost:3000/api/tareas \
+  -H "Content-Type: application/json" -d '{"titulo":"Estudiar Node"}'
+```
+
+## Tests
+```bash
+npm test
+```
+
+## Si la base fuera MySQL
+Cambia el driver a `mysql2/promise`, los placeholders `$1` por `?`, `SERIAL` por `INT AUTO_INCREMENT`, `RETURNING *` por `insertId` + `SELECT`, y el booleano por `TINYINT(1)`.
+````
+
+## Paso 2.2 — Crear `test/tareas.test.js`
+
+Crea la carpeta `test/` y el archivo `~/lab/04-backend/node/api-tareas/test/tareas.test.js` con exactamente este contenido:
+
+```js
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { app } from '../src/app.js';
+import { initDb, pool } from '../src/db.js';
+
+let server;
+let baseUrl;
+
+before(async () => {
+  await initDb();
+  server = app.listen(0);
+  await new Promise((resolve) => server.once('listening', resolve));
+  const { port } = server.address();
+  baseUrl = `http://127.0.0.1:${port}`;
+});
+
+after(async () => {
+  await new Promise((resolve) => server.close(resolve));
+  await pool.end();
+});
+
+test('GET /api/salud responde ok', async () => {
+  const res = await fetch(`${baseUrl}/api/salud`);
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { ok: true });
+});
+
+test('POST /api/tareas crea una tarea', async () => {
+  const res = await fetch(`${baseUrl}/api/tareas`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ titulo: 'Tarea de prueba' }),
+  });
+  assert.equal(res.status, 201);
+  const tarea = await res.json();
+  assert.equal(tarea.titulo, 'Tarea de prueba');
+  assert.ok(tarea.id);
+  await fetch(`${baseUrl}/api/tareas/${tarea.id}`, { method: 'DELETE' });
+});
+
+test('POST /api/tareas rechaza título vacío', async () => {
+  const res = await fetch(`${baseUrl}/api/tareas`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ titulo: '' }),
+  });
+  assert.equal(res.status, 400);
+});
+
+test('GET /api/tareas/:id inexistente devuelve 404', async () => {
+  const res = await fetch(`${baseUrl}/api/tareas/999999`);
+  assert.equal(res.status, 404);
+});
+```
+
+**Qué hace cada parte:** `node:test` agrupa tests con `test()`; `before` levanta la app en un puerto libre (`0`) y espera a que escuche; `fetch` hace peticiones reales contra Express y PostgreSQL; `assert.equal` compara status; `after` cierra el servidor y el pool para que el proceso termine.
+
+## Paso 2.3 — Agregar el script de tests y correrlos
+
+```bash
+cd ~/lab/04-backend/node/api-tareas
+npm pkg set scripts.test="node --test"
+npm test
+```
+
+**VAS A VER:** 4 tests pasando. Si falla, pega el error completo.
+
+## Checkpoint Fase 2
+
+Pega en el chat:
+
+1. Salida de `npm test` (deben pasar los 4 tests).
+2. Tu `api-tareas/README.md`.
+3. Explica: **¿qué es una prueba funcional vs una prueba automatizada? ¿Qué cambiarías para usar MySQL?**
 
 ---
 
@@ -377,203 +625,533 @@ docker exec pg-lab psql -U lab -d labdb -c "SELECT id, titulo, completada FROM t
 - **Inyección de dependencias + `inject()`:** Angular crea las dependencias y te las entrega con `inject(Tareas)`. Sirve para compartir una instancia y poder testear.
 - **`HttpClient`:** servicio de Angular para HTTP. `http.get<Tarea[]>(url)` devuelve un `Observable`; desde Angular 21 está disponible para inyectar por defecto.
 - **`Observable` y `subscribe`:** flujo asíncrono. La petición HTTP **no se ejecuta hasta suscribirse** (`.subscribe({ next, error, complete })`). En `complete` se apaga la carga, pero si hay `error`, `complete` no se llama.
-- **Signal:** caja reactiva; se lee `tareas()` y se cambia con `.set()`/`.update()`. Para `computed`, valor derivado que se recalcula solo.
+- **Signal:** caja reactiva; se lee `tareas()` y se cambia con `.set()`/`.update()`.
 - **Estados de UI:** `cargando`, `error`, `tareas`. Sin ellos el usuario ve pantalla en blanco o cree que no hay datos cuando en realidad está cargando o falló.
 - **Interfaz TypeScript `Tarea`:** contrato de tipos con `id: number`, `titulo: string`, `completada: boolean`, `creada_en?: string`.
 
-## Ejemplo mínimo explicado (no es la solución completa)
+## Paso 3.1 — Generar el servicio
 
-Así se ve un servicio Angular con `inject(HttpClient)` y un método que devuelve un Observable:
+```bash
+cd ~/lab/03-frontend/angular/web-tareas
+ng generate service tareas
+```
+
+Se crean `src/app/tareas.ts` y `src/app/tareas.spec.ts`. Reemplaza `src/app/tareas.ts` por exactamente este contenido:
 
 ```ts
-import { inject, Service } from '@angular/core';
+import { Service, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+export interface Tarea {
+  id: number;
+  titulo: string;
+  completada: boolean;
+  creada_en?: string;
+}
 
 @Service()
-export class Ejemplo {
-  private http = inject(HttpClient);
+export class Tareas {
+  private readonly http = inject(HttpClient);
+  private readonly url = 'http://localhost:3000/api/tareas';
 
-  obtenerAlgo() {
-    return this.http.get<{ id: number }[]>('http://localhost:3000/api/algo');
+  listar(): Observable<Tarea[]> {
+    return this.http.get<Tarea[]>(this.url);
+  }
+
+  crear(titulo: string): Observable<Tarea> {
+    return this.http.post<Tarea>(this.url, { titulo });
+  }
+
+  actualizar(
+    id: number,
+    cambios: { titulo: string; completada: boolean },
+  ): Observable<Tarea> {
+    return this.http.put<Tarea>(`${this.url}/${id}`, cambios);
+  }
+
+  eliminar(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.url}/${id}`);
   }
 }
 ```
 
-- `inject(HttpClient)` pide la instancia a Angular.
-- `private http` es propiedad de la clase; no se usa en la plantilla.
-- `http.get<T[]>` no ejecuta la petición hasta que un componente hace `.subscribe()`.
+**Qué es y qué hace cada pieza:**
 
-Así se ve un componente que carga datos con estados:
+- **Servicio:** clase que centraliza el acceso a la API; el componente no sabe URLs ni detalles HTTP.
+- `@Service()`: decorador de Angular 22 que marca la clase como servicio inyectable (equivale al clásico `@Injectable({ providedIn: 'root' })`). Angular crea una instancia compartida.
+- `inject(HttpClient)`: pide a Angular el cliente HTTP sin usar constructor; es **inyección de dependencias**.
+- `Observable<Tarea[]>`: flujo asíncrono que emitirá datos. `http.get/post/put/delete` devuelve Observables: la petición **no se ejecuta hasta que alguien hace `.subscribe()`**.
+- `Tarea`: interfaz TypeScript que describe la forma de los datos; solo existe para el compilador.
+
+## Paso 3.2 — Actualizar `src/app/tareas.spec.ts`
+
+Reemplaza `src/app/tareas.spec.ts` por exactamente este contenido:
 
 ```ts
-// Esquema para que lo adaptes a tareas; completa lo que falta
-cargando = signal(false);
-error = signal<string | null>(null);
-datos = signal<Algo[]>([]);
+import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { Tareas } from './tareas';
 
-cargar() {
-  this.cargando.set(true);
-  this.error.set(null);
-  this.servicio.obtenerAlgo().subscribe({
-    next: (datos) => this.datos.set(datos),
-    error: () => {
-      this.error.set('No se pudieron cargar los datos');
-      this.cargando.set(false);
-    },
-    complete: () => this.cargando.set(false),
+describe('Tareas', () => {
+  let service: Tareas;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    service = TestBed.inject(Tareas);
   });
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+});
+```
+
+**Qué hace:** `TestBed.configureTestingModule` prepara el ambiente de test; `provideHttpClient()` y `provideHttpClientTesting()` permiten inyectar `HttpClient` sin hacer peticiones reales; `TestBed.inject(Tareas)` crea el servicio para probar que se puede instanciar.
+
+## Checkpoint Fase 3 (parcial)
+
+Cuando tengas estos dos archivos, corre:
+
+```bash
+cd ~/lab/03-frontend/angular/web-tareas
+npx ng test --watch=false
+```
+
+**VAS A VER:** 3 tests pasando (2 de `App` + 1 de `Tareas`).
+
+---
+
+# FASE 4 — Angular: componente, formulario reactivo y acciones CRUD
+
+## Conceptos: qué es, qué hace y para qué sirve
+
+- **Formulario reactivo (`ReactiveFormsModule`):** el formulario se define en TypeScript con `FormBuilder`/`FormControl`; la plantilla se conecta con `formControlName`. Existe para validar y manejar estado del formulario de forma explícita y testeable.
+- **`Validators`:** reglas de validación declarativas (`required`, `minlength`). El formulario queda `invalid` hasta que se cumplan; sirve para bloquear envíos inválidos y mostrar errores.
+- **`ngOnInit`:** ciclo de vida que Angular llama una vez al iniciar el componente; se usa para cargar los datos iniciales.
+- **Event binding `(submit)` / `(click)`:** conecta eventos del DOM con métodos de la clase; `(ngSubmit)` es el evento de envío del formulario Angular.
+- **Editar:** el formulario cambia entre “crear” y “editar” según `editandoId` (si es `null` crea; si tiene id actualiza).
+- **Eliminar y completar:** llaman al servicio y actualizan el signal local de la lista.
+
+## Paso 4.1 — Escribir `src/app/app.ts`
+
+Reemplaza `src/app/app.ts` por exactamente este contenido:
+
+```ts
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Tarea, Tareas } from './tareas';
+
+@Component({
+  selector: 'app-root',
+  imports: [ReactiveFormsModule],
+  templateUrl: './app.html',
+  styleUrl: './app.css',
+})
+export class App implements OnInit {
+  private readonly tareasService = inject(Tareas);
+  private readonly fb = inject(FormBuilder);
+
+  protected readonly title = signal('Gestor de tareas');
+  protected readonly tareas = signal<Tarea[]>([]);
+  protected readonly cargando = signal(false);
+  protected readonly error = signal<string | null>(null);
+  protected readonly editandoId = signal<number | null>(null);
+
+  protected readonly formulario = this.fb.nonNullable.group({
+    titulo: ['', [Validators.required, Validators.minLength(3)]],
+  });
+
+  ngOnInit(): void {
+    this.cargar();
+  }
+
+  protected cargar(): void {
+    this.cargando.set(true);
+    this.error.set(null);
+
+    this.tareasService.listar().subscribe({
+      next: (datos) => this.tareas.set(datos),
+      error: () => {
+        this.error.set('No se pudieron cargar las tareas');
+        this.cargando.set(false);
+      },
+      complete: () => this.cargando.set(false),
+    });
+  }
+
+  protected guardar(): void {
+    if (this.formulario.invalid) {
+      this.formulario.markAllAsTouched();
+      return;
+    }
+
+    const titulo = this.formulario.controls.titulo.value.trim();
+    if (titulo.length === 0) return;
+
+    const id = this.editandoId();
+    const peticion =
+      id === null
+        ? this.tareasService.crear(titulo)
+        : this.tareasService.actualizar(id, {
+            titulo,
+            completada: this.buscarCompletada(id),
+          });
+
+    peticion.subscribe({
+      next: () => {
+        this.cancelarEdicion();
+        this.cargar();
+      },
+      error: () => this.error.set('No se pudo guardar la tarea'),
+    });
+  }
+
+  private buscarCompletada(id: number): boolean {
+    return this.tareas().find((t) => t.id === id)?.completada ?? false;
+  }
+
+  protected editar(tarea: Tarea): void {
+    this.editandoId.set(tarea.id);
+    this.formulario.setValue({ titulo: tarea.titulo });
+  }
+
+  protected cancelarEdicion(): void {
+    this.editandoId.set(null);
+    this.formulario.reset({ titulo: '' });
+  }
+
+  protected alternarCompletada(tarea: Tarea): void {
+    this.tareasService
+      .actualizar(tarea.id, {
+        titulo: tarea.titulo,
+        completada: !tarea.completada,
+      })
+      .subscribe({
+        next: (actualizada) => {
+          this.tareas.update((lista) =>
+            lista.map((t) => (t.id === actualizada.id ? actualizada : t)),
+          );
+        },
+        error: () => this.error.set('No se pudo actualizar la tarea'),
+      });
+  }
+
+  protected eliminar(id: number): void {
+    this.tareasService.eliminar(id).subscribe({
+      next: () => {
+        this.tareas.update((lista) => lista.filter((t) => t.id !== id));
+      },
+      error: () => this.error.set('No se pudo eliminar la tarea'),
+    });
+  }
 }
 ```
 
-## Qué hacer
+**Qué es y qué hace cada pieza:**
 
-1. En `web-tareas`, genera el servicio oficial:
-   ```bash
+- `implements OnInit` + `ngOnInit()`: ciclo de vida que Angular llama una vez al iniciar el componente; carga la lista inicial.
+- `tareas`, `cargando`, `error`: **signals** de estado. Se leen con `()` y se actualizan con `.set()`/`.update()`. `error` puede ser `string | null`.
+- `editandoId`: signal que dice si el formulario está creando (`null`) o editando una tarea (id).
+- `formulario = fb.nonNullable.group(...)`: **formulario reactivo** definido en TypeScript. `titulo` empieza vacío y tiene `Validators.required` y `minLength(3)`. El formulario es inválido mientras no cumpla; la plantilla lo refleja y `guardar()` no envía si es inválido.
+- `inject(Tareas)` y `inject(FormBuilder)`: inyección de dependencias sin constructor.
+- `cargar()`: pone `cargando` en true, limpia error y se suscribe a `listar()`. En `next` guarda tareas; en `error` muestra mensaje y apaga carga; en `complete` apaga carga. Si hay error, `complete` no se ejecuta, por eso se apaga en ambos.
+- `guardar()`: si es inválido marca los campos como tocados (para mostrar error) y sale; si es válido decide `crear` o `actualizar` según `editandoId()`, y al terminar limpia formulario y recarga.
+- `editar(tarea)`: activa modo edición y carga el título actual en el formulario.
+- `alternarCompletada(tarea)`: manda `actualizar` con el booleano contrario y actualiza la lista localmente con `.update()`.
+- `eliminar(id)`: llama al servicio y quita la tarea de la lista local con `.filter()`.
+
+## Paso 4.2 — Escribir `src/app/app.html`
+
+Reemplaza todo `src/app/app.html` por exactamente este contenido:
+
+```html
+<main class="contenedor">
+  <h1>{{ title() }}</h1>
+
+  <form [formGroup]="formulario" (ngSubmit)="guardar()">
+    <input
+      formControlName="titulo"
+      placeholder="Título de la tarea"
+      aria-label="Título de la tarea"
+    />
+    <button type="submit" [disabled]="formulario.invalid">
+      {{ editandoId() === null ? 'Agregar' : 'Actualizar' }}
+    </button>
+    @if (editandoId() !== null) {
+      <button type="button" (click)="cancelarEdicion()">Cancelar</button>
+    }
+    @if (formulario.controls.titulo.touched && formulario.controls.titulo.invalid) {
+      <p class="error-campo">
+        El título es obligatorio y debe tener al menos 3 caracteres.
+      </p>
+    }
+  </form>
+
+  @if (cargando()) {
+    <p>Cargando...</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+    <button type="button" (click)="cargar()">Reintentar</button>
+  } @else if (tareas().length === 0) {
+    <p>No hay tareas.</p>
+  } @else {
+    <ul class="lista">
+      @for (tarea of tareas(); track tarea.id) {
+        <li class="tarea" [class.completada]="tarea.completada">
+          <span>{{ tarea.titulo }}</span>
+          <button type="button" (click)="alternarCompletada(tarea)">
+            {{ tarea.completada ? 'Pendiente' : 'Completar' }}
+          </button>
+          <button type="button" (click)="editar(tarea)">Editar</button>
+          <button type="button" (click)="eliminar(tarea.id)">Eliminar</button>
+        </li>
+      }
+    </ul>
+  }
+</main>
+```
+
+**Qué es y qué hace:**
+
+- `[formGroup]="formulario"`: conecta el `<form>` con el formulario reactivo de TypeScript.
+- `formControlName="titulo"`: conecta el `<input>` con el control `titulo` del formulario.
+- `(ngSubmit)="guardar()"`: evento de envío del formulario; Angular ejecuta `guardar()`.
+- `[disabled]="formulario.invalid"`: **property binding**: deshabilita el botón si el formulario es inválido.
+- `@if / @else if / @else`: muestra un solo estado en orden correcto: cargando → error → vacío → lista. Si el orden está mal, se ve “No hay tareas” mientras carga.
+- `@for (...; track tarea.id)`: recorre tareas y Angular usa `id` para identificarlas de forma eficiente.
+- `[class.completada]="tarea.completada"`: agrega la clase CSS `completada` si la tarea está completada.
+- `{{ tarea.completada ? 'Pendiente' : 'Completar' }}`: **ternario** en la plantilla: muestra un texto u otro según el booleano.
+
+## Paso 4.3 — Escribir `src/app/app.css`
+
+Reemplaza `src/app/app.css` por exactamente este contenido:
+
+```css
+:host {
+  display: block;
+  padding: 2rem;
+  font-family: system-ui, sans-serif;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+input {
+  padding: 0.5rem;
+  font-size: 1rem;
+  flex: 1 1 220px;
+}
+
+button {
+  background: #c2185b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #8e1245;
+}
+
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.error,
+.error-campo {
+  color: #b00020;
+}
+
+.lista {
+  list-style: none;
+  padding: 0;
+}
+
+.tarea {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.tarea span {
+  flex: 1;
+}
+
+.completada span {
+  text-decoration: line-through;
+  color: #777;
+}
+```
+
+**Qué hace:** `:host` estiliza el elemento raíz del componente; los selectores `form`, `input`, `button`, `.tarea`, `.completada` aplican solo a la plantilla de este componente gracias a la encapsulación de Angular (`ViewEncapsulation.Emulated`). `.completada span` tacha el título de las tareas terminadas.
+
+## Paso 4.4 — Escribir `src/app/app.spec.ts`
+
+Reemplaza `src/app/app.spec.ts` por exactamente este contenido:
+
+```ts
+import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    }).compileComponents();
+  });
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('should render title', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain('Gestor de tareas');
+  });
+
+  it('should disable submit button when form is invalid', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const boton = compiled.querySelector('button[type="submit"]') as HTMLButtonElement;
+    expect(boton.disabled).toBe(true);
+  });
+});
+```
+
+**Qué hace cada pieza:** `TestBed.configureTestingModule` prepara el entorno de pruebas del componente; `providers` con `provideHttpClient()` y `provideHttpClientTesting()` evitan que los tests hagan peticiones reales a internet; `TestBed.createComponent(App)` crea el componente; `await fixture.whenStable()` espera a que Angular estabilice la vista; `querySelector` busca elementos en el DOM renderizado; `expect(...).toContain(...)` verifica el texto del `h1`; el tercer test verifica que el botón de guardar esté deshabilitado con el formulario vacío.
+
+## Paso 4.5 — Levantar Angular y probar el flujo completo
+
+En una terminal deja corriendo la API (`npm start` en `api-tareas`). En otra:
+
+```bash
+cd ~/lab/03-frontend/angular/web-tareas
+npm start
+```
+
+Abre `http://localhost:4200/`.
+
+**Prueba esta secuencia:**
+
+1. Al cargar aparece `Cargando...` y luego la lista (o `No hay tareas.` si está vacía).
+2. Escribe un título de 1-2 letras: el botón debe estar deshabilitado y, al tocar el campo, mostrar el mensaje de error.
+3. Escribe `Comprar pan` y presiona **Agregar**: la tarea aparece en la lista y en PostgreSQL.
+4. Clic en **Completar**: el texto se tacha y en la API queda `completada: true`.
+5. Clic en **Editar**, cambia el título y guarda con **Actualizar**: se actualiza en pantalla y en la base.
+6. Clic en **Eliminar**: desaparece de la lista y de la base.
+7. Recarga la página: los cambios persisten.
+8. Corre los tests:
+
+```bash
+npx ng test --watch=false
+```
+
+**VAS A VER:** 4 tests pasando (3 de `App` + 1 de `Tareas`).
+
+## Paso 4.6 — Probar el estado de error
+
+1. Detén la API (`Ctrl + C` en `api-tareas`).
+2. Recarga Angular: debe verse el mensaje `No se pudieron cargar las tareas` y el botón `Reintentar`.
+3. Vuelve a levantar la API (`npm start` en `api-tareas`) y presiona `Reintentar`: la lista vuelve a cargar.
+
+**Qué demuestra:** que Angular maneja el error real y no se queda pegado en `Cargando...`.
+
+## Checkpoint Fases 3–4
+
+Pega en el chat:
+
+1. `src/app/tareas.ts` y `src/app/tareas.spec.ts`.
+2. `src/app/app.ts`, `src/app/app.html`, `src/app/app.css` y `src/app/app.spec.ts`.
+3. Salida de `npx ng test --watch=false`.
+4. Confirmación de que probaste el flujo completo y el estado de error.
+5. Explica: **¿qué es un servicio, qué hace `subscribe`, qué es un formulario reactivo y qué hace `Validators.minLength(3)`?**
+
+---
+
+# FASE 5 — Cierre, documentación final y preguntas de entrevista
+
+## Paso 5.1 — README general del proyecto
+
+Crea `~/lab/12-entrevista/test-aprendizaje-crud/README-PROYECTO.md` con este contenido (puedes mejorarlo):
+
+```md
+# Gestor de Tareas — Angular + Node.js + PostgreSQL
+
+## Arquitectura
+Angular 22 (http://localhost:4200) → API REST Express 5 (http://localhost:3000) → PostgreSQL 17 (Docker pg-lab).
+
+## Cómo levantar todo
+1. Base de datos:
+   docker start pg-lab
+   docker exec pg-lab pg_isready -U lab -d labdb
+2. Backend:
+   cd ~/lab/04-backend/node/api-tareas
+   npm install
+   npm start
+3. Frontend:
    cd ~/lab/03-frontend/angular/web-tareas
-   ng generate service tareas
-   ```
-2. En el servicio (`src/app/tareas.ts`):
-   - Define `export interface Tarea { id: number; titulo: string; completada: boolean; creada_en?: string; }`.
-   - Inyecta `HttpClient` con `inject`.
-   - Define `API_URL = 'http://localhost:3000/api/tareas'` (o usa un archivo de entorno; para el test basta constante).
-   - Implementa:
-     - `listar(): Observable<Tarea[]>`
-     - `crear(titulo: string): Observable<Tarea>`
-     - `actualizar(id: number, cambios: { titulo: string; completada: boolean }): Observable<Tarea>`
-     - `eliminar(id: number): Observable<void>`
-3. En `src/app/app.ts` (o crea un componente `lista-tareas` si prefieres, pero para el test reutiliza `App`):
-   - Inyecta el servicio con `inject(Tareas)`.
-   - Crea signals `tareas`, `cargando`, `error`.
-   - Implementa `ngOnInit()` que llame a `cargar()`.
-   - Implementa `cargar()` con `subscribe` y los estados, como el esquema de arriba.
-4. En `src/app/app.html`:
-   - Muestra los estados en orden:
-     - `@if (cargando()) { ... Cargando ... }`
-     - `@else if (error()) { ... mensaje y botón Reintentar que llame cargar() ... }`
-     - `@else if (tareas().length === 0) { ... No hay tareas ... }`
-     - `@else { lista con @for (tarea of tareas(); track tarea.id) ... }`
-   - Cada tarea debe mostrar `titulo` y `completada`.
-5. En `src/app/app.spec.ts`:
-   - Agrega `provideHttpClient()` y `provideHttpClientTesting()` en `providers` del `TestBed` (imports desde `@angular/common/http` y `@angular/common/http/testing`) para que los tests no llamen a internet.
-   - Ajusta el test del título si cambiaste el `h1`; debe seguir pasando `npx ng test --watch=false`.
+   npm install
+   npm start
+4. Abrir http://localhost:4200
 
-## Cómo verificar (VAS A VER)
+## Endpoints
+- GET /api/salud → 200 { ok: true }
+- GET /api/tareas → 200 lista
+- GET /api/tareas/:id → 200 / 400 / 404
+- POST /api/tareas { titulo } → 201 / 400
+- PUT /api/tareas/:id { titulo, completada } → 200 / 400 / 404
+- DELETE /api/tareas/:id → 204 / 400 / 404
 
-Con la API corriendo (`npm start` en `api-tareas`) y Angular (`npm start` en `web-tareas`):
+## Tests
+- Backend: cd api-tareas && npm test
+- Frontend: cd web-tareas && npx ng test --watch=false
 
-- Abre `http://localhost:4200/`.
-- Primero se ve `Cargando...` (puede ser muy rápido), luego la lista de tareas que creaste por `curl`.
-- Crea una tarea nueva con `curl` y recarga el navegador: debe aparecer.
-- Corre `npx ng test --watch=false` y deben pasar todos los tests (al menos 3: 2 de App + 1 de Tareas).
+## Mejoras para producción
+Variables de entorno para URL/credenciales, CORS restringido por origen, autenticación/autorización, validación más estricta, rate limiting, helmet, índices en la base, logs, Docker, HTTPS y CI.
+```
 
-## Checkpoint Fase 3 — pega en el chat
+## Checkpoint Fase 5 y checklist final
 
-1. `src/app/tareas.ts`.
-2. `src/app/app.ts` y `src/app/app.html`.
-3. Salida de `npx ng test --watch=false`.
-4. Explica: **¿qué hace `subscribe`? ¿por qué `cargando.set(false)` va en `error` y en `complete`? ¿qué pasaría si quitas `provideHttpClientTesting()` de los tests?**
+Marca el checklist de criterios de aceptación de la sección 2 y pégame:
+
+1. Checklist completo marcado.
+2. `README-PROYECTO.md`.
+3. Salida de `npm test` (backend) y `npx ng test --watch=false` (frontend).
+4. Salidas de `curl` de 200, 201, 204, 400 y 404.
+5. Cuéntame en 5 líneas qué fue lo más difícil y qué aprendiste.
 
 ---
-
-# FASE 4 — Angular: formulario reactivo, crear/editar/completar/eliminar
-
-## Conceptos: qué es, qué hace y para qué sirve
-
-- **Formulario reactivo (`ReactiveFormsModule`):** el formulario se define en TypeScript con `FormGroup`/`FormControl`/`FormBuilder`; la plantilla se conecta con `formControlName`. Existe para validar y manejar estado complejo de forma explícita y testeable.
-- **`Validators`:** reglas de validación declarativas (`required`, `minlength`, `maxlength`). El formulario queda `invalid` hasta que se cumplan; sirve para bloquear envíos inválidos y mostrar errores.
-- **`FormBuilder`:** servicio que ayuda a construir el formulario con menos código; se inyecta con `inject(FormBuilder)` o `inject(NonNullableFormBuilder)`.
-- **Event binding `(submit)` y `(click)`:** conectan eventos del DOM con métodos de la clase; `$event.preventDefault()` evita que el formulario recargue la página.
-- **Editar:** para el test puedes hacer edición simple con un formulario que cambia entre “crear” y “editar” (si hay `id` seleccionado) o un botón “Editar” que carga la tarea en el formulario; no necesitas una pantalla de detalle separada, pero sí el flujo completo.
-- **Eliminar:** llamar al servicio y, cuando `complete`, volver a cargar o quitar la tarea del signal local.
-- **Completar:** botón que invoca `actualizar(id, { titulo, completada: !tarea.completada })` y actualiza la lista.
-
-## Qué hacer
-
-1. Importa `ReactiveFormsModule` en `src/app/app.ts` (en `@Component({ imports: [...] })`) y crea el formulario:
-   - Campo `titulo` con `Validators.required` y `Validators.minLength(3)`.
-   - Muestra mensaje de error cuando el campo es inválido y fue tocado (`touched`) o al intentar enviar.
-   - El botón de guardar debe estar deshabilitado si el formulario es inválido (`[disabled]="formulario.invalid"`).
-2. Implementa en `App`:
-   - `formulario = inject(FormBuilder).nonNullable.group({ titulo: ['', [Validators.required, Validators.minLength(3)]] })` (o `FormGroup` equivalente).
-   - `editandoId = signal<number | null>(null)`.
-   - `guardar()`: si `editandoId()` es `null` llama `crear(titulo)`; si tiene id llama `actualizar(...)`; en `next`/`complete` recarga la lista y limpia el formulario; maneja `error` mostrando mensaje.
-   - `editar(tarea)`: carga `titulo` en el formulario, activa modo edición (`editandoId.set(tarea.id)`).
-   - `cancelarEdicion()`: limpia formulario y vuelve a modo crear.
-   - `eliminar(id)`: llama al servicio; al completar quita la tarea o recarga.
-   - `alternarCompletada(tarea)`: actualiza con el booleano contrario.
-3. Plantilla:
-   - Formulario con `<form [formGroup]="formulario" (ngSubmit)="guardar()">`, input `formControlName="titulo"`, mensaje de error, botón guardar/actualizar y botón cancelar si estás editando.
-   - Lista con botones **Editar**, **Completar/Pendiente** y **Eliminar** por tarea.
-   - Muestra `completada` visualmente (texto o tachado) y deshabilita acciones mientras se guarda si quieres pulir.
-4. Actualiza/agrega tests en `app.spec.ts`:
-   - Test de que el componente se crea y muestra el título.
-   - Test de que el formulario es inválido vacío y válido con un título de 3+ caracteres.
-   - Si puedes, un test de que al crear se llama al servicio (puedes espiar con `vi.spyOn` de Vitest o inyectar un stub). Si se complica, deja al menos los dos primeros y explícalo.
-
-## Cómo verificar (VAS A VER)
-
-En el navegador, con API y Angular corriendo:
-
-1. Escribe un título de 1-2 letras: el formulario debe estar inválido y mostrar error; el botón no envía.
-2. Escribe `Comprar pan` y guarda: la tarea aparece en la lista y en PostgreSQL (verifica con `psql`).
-3. Clic en **Completar**: se actualiza `completada` en pantalla y en la base.
-4. Clic en **Editar**, cambia el título y guarda: se actualiza en pantalla y en la base.
-5. Clic en **Eliminar**: desaparece de la lista y de la base.
-6. Recarga la página: los cambios persisten.
-7. `npx ng test --watch=false` pasa sin errores.
-
-## Checkpoint Fase 4 — pega en el chat
-
-1. `src/app/app.ts`, `src/app/app.html` y `src/app/app.css` (si lo tocaste).
-2. `src/app/app.spec.ts`.
-3. Salida de `npx ng test --watch=false`.
-4. Explica: **¿qué es un formulario reactivo, qué hace `Validators.minLength(3)` y cómo se conecta el formulario de TypeScript con el HTML?**
-
----
-
-# FASE 5 — Pruebas e integración final
-
-## Conceptos: qué es, qué hace y para qué sirve
-
-- **Prueba de integración:** verifica que varias piezas juntas funcionan (Angular → HTTP → Express → PostgreSQL). Sirve para detectar errores de CORS, JSON, rutas o contratos que un test unitario no ve.
-- **CORS en la práctica:** el backend debe incluir `cors()`; si Angular llama a `http://localhost:3000` desde `http://localhost:4200` y ves error de CORS en la consola del navegador, el problema está en el backend.
-- **Manejo de errores en UI:** si la API está caída, la app debe mostrar el mensaje y el botón Reintentar, no quedarse en blanco.
-- **Prueba funcional (manual/E2E):** recorrer el flujo de usuario en el navegador; sirve para validar la experiencia completa.
-- **Evidencias para QA:** capturas o salidas de comandos que demuestren que probaste los casos felices y los errores.
-
-## Qué hacer
-
-1. Apaga la API (`Ctrl + C` en `api-tareas`) y recarga Angular: debe verse el estado de error y el botón Reintentar; vuelve a levantar la API y prueba Reintentar.
-2. Prueba `curl` de los códigos 200, 201, 204, 400 y 404 y guarda las salidas.
-3. Prueba `npm test` en backend y `npx ng test --watch=false` en frontend.
-4. Revisa que no haya `console.log` de depuración olvidados ni claves hardcodeadas raras (la URL de la API puede ser constante en el test; en producción se usaría environment/runtime config).
-5. Escribe el `README.md` del proyecto Angular (o raíz) con cómo correr todo el sistema.
-
-## Checkpoint Fase 5 — pega en el chat
-
-1. Salida de `npm test` (backend).
-2. Salida de `npx ng test --watch=false` (frontend).
-3. Salidas de `curl` de 200, 201, 204, 400 y 404.
-4. Confirmación de que probaste el estado de error apagando la API.
-5. Explica: **¿qué es una prueba de integración y cómo comprobaste que Angular se comunica con Node y PostgreSQL?**
-
----
-
-# FASE 6 — Cierre, documentación y preguntas de entrevista
-
-## Qué hacer
-
-1. Completa el `README.md` general con:
-   - Arquitectura (diagrama o texto: Angular → Express → PostgreSQL).
-   - Cómo levantar PostgreSQL, API y Angular paso a paso.
-   - Endpoints de la API y ejemplos.
-   - Cómo correr tests de backend y frontend.
-   - Qué mejorarías en producción (seguridad/rendimiento): variables de entorno, CORS restringido, rate limiting, helmet, validación más estricta, índices, logs, despliegue con Docker, HTTPS, CI.
-2. Revisa el checklist de criterios de aceptación de la sección 2 y marca lo que cumpliste.
 
 ## Preguntas de entrevista para responder con tus palabras
 
-El tutor te hará estas preguntas al cerrar el test (puedes prepararlas):
+Al cerrar el test te haré estas preguntas:
 
 1. ¿Qué es una API REST y qué códigos de estado usaste para crear, listar, actualizar, eliminar y validar?
 2. ¿Qué es un middleware en Express y cuál es el orden correcto de los middlewares de tu app?
@@ -588,17 +1166,10 @@ El tutor te hará estas preguntas al cerrar el test (puedes prepararlas):
 11. ¿Qué es SQL injection y cómo lo evitaste?
 12. ¿Qué harías para desplegar esta app en Linux y qué mejorarías de seguridad y rendimiento?
 
-## Checkpoint final — pega en el chat
-
-1. Checklist de criterios de aceptación.
-2. `README.md` final.
-3. Cuéntame en 5 líneas qué fue lo más difícil y qué aprendiste.
-4. Tus respuestas a las 12 preguntas (o las que te haga el tutor en vivo).
-
 ---
 
 ## Después de este test
 
-Cuando este CRUD esté funcionando y entiendas cada pieza, haremos el **test cronometrado de 60 minutos** con un enunciado nuevo parecido al de mañana (mismas tecnologías: Angular + Node.js + Express + PostgreSQL/MySQL + REST + validaciones + estados + tests + README), sin guía paso a paso y sin ayuda. Ese será el ensayo real.
+Cuando todo lo anterior esté funcionando y entiendas cada pieza, haremos el **test cronometrado de 60 minutos** con un enunciado nuevo parecido al de mañana (mismas tecnologías: Angular + Node.js + Express + PostgreSQL/MySQL + REST + validaciones + estados + tests + README), sin guía paso a paso y sin ayuda. Ese será el ensayo real.
 
-**Empieza por la Fase 0 y pega el Checkpoint Fase 0 en el chat.**
+**Empieza por la Fase 0, Paso 0.1, y pega el Checkpoint Fase 0.**

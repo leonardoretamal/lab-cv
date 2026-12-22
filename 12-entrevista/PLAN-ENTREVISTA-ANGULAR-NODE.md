@@ -110,7 +110,16 @@ Docs de Angular que usaremos: [Componentes](https://angular.dev/guide/components
 
 ---
 
-## TODO visible
+## Progreso test de aprendizaje (2026-12-22)
+
+- [x] **Fase 0** — Entorno y proyectos: Node v22.23.1, Angular CLI 22.3.2, `pg-lab` accepting, `api-tareas` y `web-tareas` creados. Faltó pegar `npm start` de `web-tareas` y `ls -la` de `api-tareas` (se pidió para cerrar).
+  - Oral Fase 0: backend 5/10, API REST 7/10, CORS 5/10 (correcciones dadas).
+- [ ] **Fase 1A** — `src/db.js` + `src/app.js` mínimo (`/api/salud`) + `src/server.js`; verificar `npm start`, `curl /api/salud` y tabla `tareas` con `psql \dt`.
+- [ ] **Fase 1B** — Endpoints CRUD completos con validación, errores y CORS.
+- [ ] **Fases 2–6** — pruebas/docs/MySQL, Angular servicio+HttpClient+signals, formulario reactivo/acciones, integración/tests, cierre/README/preguntas.
+- [ ] **Test cronometrado 60 min** — después del test de aprendizaje.
+
+## TODO visible (plan original)
 
 ### Progreso del plan
 
