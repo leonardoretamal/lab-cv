@@ -1,0 +1,70 @@
+:host {
+  display: block;
+  padding: 2rem;
+  font-family: system-ui, sans-serif;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+input {
+  padding: 0.5rem;
+  font-size: 1rem;
+  flex: 1 1 220px;
+}
+
+button {
+  background: #c2185b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #8e1245;
+}
+
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.error,
+.error-campo {
+  color: #b00020;
+}
+
+.lista {
+  list-style: none;
+  padding: 0;
+}
+
+.tarea {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.tarea span {
+  flex: 1;
+}
+
+.completada span {
+  text-decoration: line-through;
+  color: #777;
+}

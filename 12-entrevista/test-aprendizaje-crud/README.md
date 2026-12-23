@@ -464,6 +464,64 @@ docker exec pg-lab psql -U lab -d labdb -c "SELECT id, titulo, completada FROM t
 
 **VAS A VER:** 200 con `{"ok":true}`; 201 con la tarea creada; lista JSON; 200 por id; 200 actualizada; 400 con `{"error":"El título es obligatorio"}`; 404 con `{"error":"Tarea no encontrada"}`; 204 al borrar; y en `psql` las filas que quedaron.
 
+## Paso 1.5 — Probar la API con Postman (alternativa gráfica a `curl`)
+
+**Qué es Postman:** un cliente HTTP con interfaz gráfica. Sirve para armar peticiones (método, URL, headers, body JSON) y ver la respuesta (status, headers, body) sin escribir `curl`. Es lo mismo que hace `curl` por debajo: ambos hablan HTTP contra `http://localhost:3000`. Como Postman no es un navegador, **no aplica CORS**; si la petición falla en Postman es un problema de la API, no de CORS.
+
+Si no lo tienes instalado, descárgalo de https://www.postman.com/downloads/ (versión desktop para Windows; tu API en WSL se alcanza en `http://localhost:3000`).
+
+### 1. Crear una colección y una variable `baseUrl`
+
+1. Abre Postman y haz clic en **Collections** → **+** (New Collection).
+2. Nómbrala `API Tareas`.
+3. Selecciona la colección → pestaña **Variables**.
+4. Agrega la variable:
+   - **Variable:** `baseUrl`
+   - **Initial value:** `http://localhost:3000`
+   - **Current value:** `http://localhost:3000`
+5. Guarda. Ahora en las URLs puedes escribir `{{baseUrl}}/api/salud` en vez de la URL completa.
+
+### 2. Crear las peticiones de la colección
+
+Con la API corriendo (`npm start` en `api-tareas`), agrega una petición por cada fila. En cada una: elige el **método** arriba a la izquierda, escribe la **URL**, y si tiene body ve a **Body → raw → tipo JSON** (el selector que dice `Text` cámbialo a `JSON`). Escribe el JSON tal cual, sin comillas extra.
+
+| Nombre en Postman | Método | URL | Body (raw → JSON) | Respuesta esperada |
+|---|---|---|---|---|
+| Salud | GET | `{{baseUrl}}/api/salud` | — | 200 `{"ok": true}` |
+| Listar tareas | GET | `{{baseUrl}}/api/tareas` | — | 200 arreglo JSON |
+| Crear tarea | POST | `{{baseUrl}}/api/tareas` | `{"titulo": "Estudiar Node"}` | 201 tarea con `id` |
+| Obtener por id | GET | `{{baseUrl}}/api/tareas/1` | — | 200 tarea o 404 |
+| Actualizar tarea | PUT | `{{baseUrl}}/api/tareas/1` | `{"titulo": "Estudiar Node y Express", "completada": true}` | 200 tarea actualizada |
+| Validar título vacío | POST | `{{baseUrl}}/api/tareas` | `{"titulo": ""}` | 400 `{"error":"El título es obligatorio"}` |
+| Tarea inexistente | GET | `{{baseUrl}}/api/tareas/99999` | — | 404 `{"error":"Tarea no encontrada"}` |
+| Eliminar tarea | DELETE | `{{baseUrl}}/api/tareas/1` | — | 204 sin cuerpo |
+
+**Cómo hacerlo en cada petición:**
+
+1. Clic en **+** (New Request) o en **Add a request** dentro de la colección.
+2. Pon el nombre de la tabla (por ejemplo `Crear tarea`), el método `POST` y la URL `{{baseUrl}}/api/tareas`.
+3. Si hay body: pestaña **Body** → selecciona **raw** → en el desplegable de tipo elige **JSON** → pega `{"titulo": "Estudiar Node"}`.
+4. Clic en **Send**.
+5. Abajo verás la respuesta:
+   - Arriba a la derecha de la respuesta: el **status** (`201 Created`, `400 Bad Request`, etc.).
+   - Pestaña **Body**: el JSON devuelto.
+   - Pestaña **Headers**: cabeceras de respuesta (ahí verás `Access-Control-Allow-Origin: *`).
+6. Guarda cada petición con **Ctrl + S** dentro de la colección `API Tareas`.
+
+**Importante sobre el orden:** crea primero una tarea con **Crear tarea** para que exista el `id` (normalmente `1`; si ya tienes datos, usa el `id` que devuelva el POST) y después prueba **Obtener por id**, **Actualizar** y **Eliminar**.
+
+**Opcional — tests automáticos en Postman:** en la pestaña **Scripts → Post-response** (o **Tests** según versión) de una petición puedes agregar una verificación:
+
+```js
+pm.test('status 201', () => {
+  pm.response.to.have.status(201);
+});
+```
+
+Luego corre la colección con **Run collection** para ejecutar todas las peticiones y ver cuáles pasan.
+
+**Opcional — documentar en el repo:** puedes exportar la colección (**...** de la colección → **Export**) y guardarla como `api-tareas/postman/api-tareas.postman_collection.json`.
+
 ## Checkpoint Fase 1
 
 Pega en el chat:

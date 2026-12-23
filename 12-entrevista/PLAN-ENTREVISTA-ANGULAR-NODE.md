@@ -114,9 +114,11 @@ Docs de Angular que usaremos: [Componentes](https://angular.dev/guide/components
 
 - [x] **Fase 0** — Entorno y proyectos: Node v22.23.1, Angular CLI 22.3.2, `pg-lab` accepting, `api-tareas` y `web-tareas` creados. Faltó pegar `npm start` de `web-tareas` y `ls -la` de `api-tareas` (se pidió para cerrar).
   - Oral Fase 0: backend 5/10, API REST 7/10, CORS 5/10 (correcciones dadas).
-- [ ] **Fase 1A** — `src/db.js` + `src/app.js` mínimo (`/api/salud`) + `src/server.js`; verificar `npm start`, `curl /api/salud` y tabla `tareas` con `psql \dt`.
-- [ ] **Fase 1B** — Endpoints CRUD completos con validación, errores y CORS.
-- [ ] **Fases 2–6** — pruebas/docs/MySQL, Angular servicio+HttpClient+signals, formulario reactivo/acciones, integración/tests, cierre/README/preguntas.
+- [x] **Fase 1** — Backend API REST Express 5 + PostgreSQL completa: `db.js`, `app.js`, `server.js`; curl 200/201/200/200/400/404/204 verificados; middleware 404 y errores; validaciones; SQL parametrizado.
+- [x] **Fase 2** — README backend, `test/tareas.test.js` con `node --test` (4 tests) y notas MySQL: verificado 4 passed.
+- [ ] **Fase 3** — Angular: `ng generate service tareas`, `tareas.ts` y `tareas.spec.ts`; `npx ng test --watch=false` → 3 tests.
+- [ ] **Fase 4** — Angular: `app.ts`, `app.html`, `app.css`, `app.spec.ts`; flujo CRUD completo y estado de error.
+- [ ] **Fases 5–6** — README proyecto, checklist, integración final y 12 preguntas de entrevista.
 - [ ] **Test cronometrado 60 min** — después del test de aprendizaje.
 
 ## TODO visible (plan original)
