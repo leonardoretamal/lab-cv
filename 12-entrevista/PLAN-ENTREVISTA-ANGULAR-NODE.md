@@ -110,6 +110,18 @@ Docs de Angular que usaremos: [Componentes](https://angular.dev/guide/components
 
 ---
 
+## Test de aprendizaje 2 — más fácil (2026-12-23)
+
+Antes del test cronometrado, práctica extra más simple en `12-entrevista/test-aprendizaje-2-facil/README.md`:
+
+- [ ] Fase 0 — crear `api-pendientes` y `web-pendientes`.
+- [ ] Fase 1 — backend GET/POST/DELETE de `pendientes` (tabla id, titulo) + curl/Postman.
+- [ ] Fase 2 — README backend + 4 tests `node --test`.
+- [ ] Fase 3 — Angular servicio `pendientes.ts` + spec (3 tests).
+- [ ] Fase 4 — `app.ts`, `app.html`, `app.css`, `app.spec.ts`; flujo listar/agregar/eliminar y estado de error.
+- [ ] Fase 5 — README final y 10 preguntas de entrevista.
+- [ ] Después: test cronometrado de 60 min.
+
 ## Progreso test de aprendizaje (2026-12-22)
 
 - [x] **Fase 0** — Entorno y proyectos: Node v22.23.1, Angular CLI 22.3.2, `pg-lab` accepting, `api-tareas` y `web-tareas` creados. Faltó pegar `npm start` de `web-tareas` y `ls -la` de `api-tareas` (se pidió para cerrar).

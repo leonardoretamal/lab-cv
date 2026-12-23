@@ -1,0 +1,33 @@
+<main class="contenedor">
+  <h1>{{ title() }}</h1>
+
+  <form [formGroup]="formulario" (ngSubmit)="agregar()">
+    <input
+      formControlName="titulo"
+      placeholder="Nuevo pendiente"
+      aria-label="Nuevo pendiente"
+    />
+    <button type="submit" [disabled]="formulario.invalid">Agregar</button>
+    @if (formulario.controls.titulo.touched && formulario.controls.titulo.invalid) {
+      <p class="error-campo">El título es obligatorio.</p>
+    }
+  </form>
+
+  @if (cargando()) {
+    <p>Cargando...</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+    <button type="button" (click)="cargar()">Reintentar</button>
+  } @else if (pendientes().length === 0) {
+    <p>No hay pendientes.</p>
+  } @else {
+    <ul class="lista">
+      @for (p of pendientes(); track p.id) {
+        <li class="pendiente">
+          <span>{{ p.titulo }}</span>
+          <button type="button" (click)="eliminar(p.id)">Eliminar</button>
+        </li>
+      }
+    </ul>
+  }
+</main>
